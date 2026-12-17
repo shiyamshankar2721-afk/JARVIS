@@ -28,7 +28,7 @@ class WakeWordService : Service() {
         try {
             manager = PorcupineManager.Builder()
                 .setAccessKey(accessKey)
-                .setKeywordPaths(listOf("jarvis_android.ppn"))
+                .setKeywordPaths(arrayOf("jarvis_android.ppn"))
                 .build(this) {
                     sendBroadcast(Intent(ACTION_WAKE).setPackage(packageName))
                 }
