@@ -154,9 +154,14 @@ private fun JarvisScreen(onSpeak: (String) -> Unit, onListen: ((String) -> Unit)
             }
             Spacer(Modifier.height(12.dp))
             LazyColumn(Modifier.weight(1f).fillMaxWidth().background(Panel.copy(alpha=.7f), RoundedCornerShape(14.dp)).border(1.dp, Cyan.copy(alpha=.25f), RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (messages.isEmpty()) item { Text("Good evening. JARVIS systems are standing by.
-
-Configure your Gemini and Picovoice keys in Settings to begin.", color = Color(0xFFB8D8E8), fontSize = 14.sp) }
+            if (messages.isEmpty()) item {
+               Text(
+                   "Good evening. JARVIS systems are standing by.\n" +
+                   "Configure your Gemini and Picovoice keys in Settings to begin.",
+                    color = Color(0xFFB8D8E8),
+                    fontSize = 14.sp
+                )
+             }
                 items(messages) { (message, user) ->
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = if (user) Alignment.End else Alignment.Start) {
                         Text(if (user) "YOU" else "JARVIS", color = Cyan, fontSize = 10.sp, letterSpacing = 2.sp)
