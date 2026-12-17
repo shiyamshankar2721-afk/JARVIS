@@ -1,0 +1,5 @@
+Create a custom English wake word model in Picovoice Console: https://console.picovoice.ai/
+Phrase: Jarvis
+Platform: Android
+Copy the downloaded .ppn file into this folder and rename it exactly: jarvis_android.ppn
+Do not upload your Picovoice AccessKey or other secrets to GitHub.

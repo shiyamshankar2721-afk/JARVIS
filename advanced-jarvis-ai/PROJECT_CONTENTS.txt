@@ -1,0 +1,12 @@
+settings.gradle.kts
+build.gradle.kts
+gradle.properties
+app/build.gradle.kts
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/shiyam/jarvis/GeminiClient.kt
+app/src/main/java/com/shiyam/jarvis/WakeWordService.kt
+app/src/main/java/com/shiyam/jarvis/MainActivity.kt
+app/src/main/assets/ADD_WAKE_WORD_MODEL_HERE.txt
+.gitignore
+.github/workflows/android.yml
+README.md
