@@ -149,9 +149,8 @@ private fun JarvisScreen(onSpeak: (String) -> Unit, onListen: ((String) -> Unit)
             onSpeak(answer)
             status = "SYSTEM ONLINE • READY"
         } catch (e: Exception) {
-            messages.add(
-                e.message ?: "Something went wrong"
-                to false
+          messages.add(
+                 (e.message ?: "Something went wrong") to false
             )
             status = "CONNECTION ERROR"
         }
