@@ -16,7 +16,9 @@ class PhoneCommandHandler(private val context: Context) {
     private var flashlightOn = false
 
     fun execute(command: String): String {
-        val text = command.lowercase(Locale.getDefault())
+       val text = command.lowercase(Locale.getDefault())
+          .replace("the ", "")
+          .trim()
 
         return when {
             text.contains("open youtube") ->
