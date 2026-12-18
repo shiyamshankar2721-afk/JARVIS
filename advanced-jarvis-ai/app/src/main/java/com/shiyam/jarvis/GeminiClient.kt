@@ -27,7 +27,7 @@ class GeminiClient {
             put("generationConfig", JSONObject().put("temperature", 0.7).put("maxOutputTokens", 1200))
         }
         val request = Request.Builder()
-            .url("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent")
+             .url("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent")
             .addHeader("x-goog-api-key", apiKey)
             .post(body.toString().toRequestBody("application/json; charset=utf-8".toMediaType()))
             .build()
