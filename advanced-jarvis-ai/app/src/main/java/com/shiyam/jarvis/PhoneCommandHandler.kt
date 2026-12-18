@@ -73,28 +73,35 @@ class PhoneCommandHandler(private val context: Context) {
             "$appName is not installed."
         }
     }
-
     private fun setFlashlight(enabled: Boolean): String {
-        return try {
-            val cameraManager =
-                context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
+    return try {
+        val cameraManager =
+            context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
 
-            val cameraId = cameraManager.cameraIdList.firstOrNull {
-                cameraManager.getCameraCharacteristics(it)
-                    .get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE)
-                    == true
-            } ?: return "Flashlight is unavailable."
+        val cameraId = cameraManager.cameraIdList.firstOrNull {
+            cameraManager.getCameraCharacteristics(it)
+                .get(
+                    android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE
+                ) == true
+        } ?: return "Flashlight is unavailable."
 
-            cameraManager.setTorchMode(cameraId, enabled)
-            flashlightOn = enabled
+        cameraManager.setTorchMode(cameraId, enabled)
+        flashlightOn = enabled
 
-            if (enabled) "Flashlight turned on."
-            else "Flashlight turned off."
-
-        } catch (e: Exception) {
-            "I could not control the flashlight."
+        if (enabled) {
+            "Flashlight turned on."
+        } else {
+            "Flashlight turned off."
         }
+
+    } catch (e: Exception) {
+        "I could not control the flashlight."
     }
+}
+   
+
+        
+    
 
     private fun changeVolume(direction: Int): String {
         val audioManager =
