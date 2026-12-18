@@ -4,6 +4,16 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <queries>
+    <package android:name="com.google.android.youtube" />
+    <package android:name="com.whatsapp" />
+    <package android:name="com.google.android.dialer" />
+    <package android:name="com.android.dialer" />
+    <package android:name="com.google.android.deskclock" />
+    <package android:name="com.android.deskclock" />
+    <package android:name="com.google.android.calendar" />
+    <package android:name="com.android.calendar" />
+   </queries>
     <application android:allowBackup="false" android:label="Advanced JARVIS AI" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
