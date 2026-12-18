@@ -119,17 +119,46 @@ private fun JarvisScreen(onSpeak: (String) -> Unit, onListen: ((String) -> Unit)
     val messages = remember { mutableStateListOf<Pair<String, Boolean>>() }
     val scope = rememberCoroutineScope()
     val client = remember { GeminiClient() }
-    fun submit(text: String) {
-        if (text.isBlank()) return
-        messages.add(text to true); prompt = ""; busy = true; status = "PROCESSING REQUEST"
-        scope.launch {
-            try {
-                val answer = client.ask(apiKey, text)
-                messages.add(answer to false); onSpeak(answer); status = "SYSTEM ONLINE • READY"
-            } catch (e: Exception) { messages.add((e.message ?: "Something went wrong") to false); status = "CONNECTION ERROR" }
-            busy = false
-        }
+    val phoneCommands = remember {
+    PhoneCommandHandler(context)
     }
+    fun submit(text: String) {
+    if (text.isBlank()) return
+
+    messages.add(text to true)
+    prompt = ""
+
+    // First check whether this is a phone command
+    val phoneReply = phoneCommands.execute(text)
+
+    if (phoneReply != "PHONE_COMMAND_NOT_FOUND") {
+        messages.add(phoneReply to false)
+        onSpeak(phoneReply)
+        status = "SYSTEM ONLINE • READY"
+        return
+    }
+
+    // If it is not a phone command, ask Gemini
+    busy = true
+    status = "PROCESSING REQUEST"
+
+    scope.launch {
+        try {
+            val answer = client.ask(apiKey, text)
+            messages.add(answer to false)
+            onSpeak(answer)
+            status = "SYSTEM ONLINE • READY"
+        } catch (e: Exception) {
+            messages.add(
+                e.message ?: "Something went wrong"
+                to false
+            )
+            status = "CONNECTION ERROR"
+        }
+
+        busy = false
+    }
+}
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF07182B), Deep, Color.Black)))) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
